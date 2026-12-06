@@ -106,7 +106,7 @@ autocomplete="current-password" required autofocus>
 }
 
 export async function onRequest(context) {
-  const { request, env, next } = context;
+  const { request, env } = context;
   const url = new URL(request.url);
 
   if (!env.ANNIVERSARY_PASSWORD || !env.COOKIE_SECRET) {
@@ -174,5 +174,5 @@ export async function onRequest(context) {
     });
   }
 
-  return next();
+  return context.next();
 }
